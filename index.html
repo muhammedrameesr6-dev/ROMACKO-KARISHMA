@@ -475,7 +475,7 @@ section{position:relative;z-index:2}
 .gallery-section::before{content:'';position:absolute;pointer-events:none;z-index:0;top:-160px;right:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(142,169,198,.2) 0%,transparent 70%)}
 .gallery-inner{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 24px}
 .gallery-intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,2vw,19px);color:var(--cloud-deep);max-width:580px;margin:0 auto 42px;line-height:1.7}
-.gallery-masonry{columns:2 280px;column-gap:18px;max-width:780px;margin:0 auto}
+.gallery-masonry{columns:3 280px;column-gap:18px}
 @media(max-width:820px){.gallery-masonry{columns:2 160px;column-gap:12px}}
 @media(max-width:480px){.gallery-masonry{columns:2 140px;column-gap:10px}}
 
@@ -1204,24 +1204,38 @@ body.pdf-capturing .hero-overlay,body.pdf-capturing #main{transition:none!import
         </div>
       </div>
       <div class="gallery-item" onclick="openLightbox(1)">
-        <img src="assets/gallery/gallery-02.jpg" alt="Evening Smiles" loading="lazy">
-        <div class="gallery-caption-overlay">
-          <div class="gco-title">Evening Smiles</div>
-          <div class="gco-desc">Cherished moments by the waterfront</div>
-        </div>
-      </div>
-      <div class="gallery-item" onclick="openLightbox(2)">
         <img src="assets/gallery/gallery-03.jpg" alt="United in Heart & Soul" loading="lazy">
         <div class="gallery-caption-overlay">
           <div class="gco-title">United in Heart &amp; Soul</div>
           <div class="gco-desc">A timeless bond of love and companionship</div>
         </div>
       </div>
-      <div class="gallery-item" onclick="openLightbox(3)">
+      <div class="gallery-item" onclick="openLightbox(2)">
         <img src="assets/gallery/gallery-04.jpg" alt="Wings of Forever" loading="lazy">
         <div class="gallery-caption-overlay">
           <div class="gco-title">Wings of Forever</div>
           <div class="gco-desc">Standing together beneath the skyline</div>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(3)">
+        <img src="assets/gallery/gallery-05.jpg" alt="Road Trip Smiles" loading="lazy">
+        <div class="gallery-caption-overlay">
+          <div class="gco-title">Road Trip Smiles</div>
+          <div class="gco-desc">Sweet candid moments on the go</div>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(4)">
+        <img src="assets/gallery/gallery-06.jpg" alt="Our Love Story" loading="lazy">
+        <div class="gallery-caption-overlay">
+          <div class="gco-title">Our Love Story</div>
+          <div class="gco-desc">Romacko &amp; Karishma &middot; Dreams in the clouds</div>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(5)">
+        <img src="assets/gallery/gallery-07.jpg" alt="Hearts Together" loading="lazy">
+        <div class="gallery-caption-overlay">
+          <div class="gco-title">Hearts Together</div>
+          <div class="gco-desc">Warm smiles and endless love</div>
         </div>
       </div>
     </div>
@@ -2120,9 +2134,11 @@ document.addEventListener("visibilitychange", function(){ if (!document.hidden) 
 /* ===== GALLERY LIGHTBOX ===== */
 var galleryData = [
   { src: "assets/gallery/gallery-01.jpg", title: "Dance of Joy", desc: "Twirling into forever together" },
-  { src: "assets/gallery/gallery-02.jpg", title: "Evening Smiles", desc: "Cherished moments by the waterfront" },
   { src: "assets/gallery/gallery-03.jpg", title: "United in Heart & Soul", desc: "A timeless bond of love and companionship" },
-  { src: "assets/gallery/gallery-04.jpg", title: "Wings of Forever", desc: "Standing together beneath the skyline" }
+  { src: "assets/gallery/gallery-04.jpg", title: "Wings of Forever", desc: "Standing together beneath the skyline" },
+  { src: "assets/gallery/gallery-05.jpg", title: "Road Trip Smiles", desc: "Sweet candid moments on the go" },
+  { src: "assets/gallery/gallery-06.jpg", title: "Our Love Story", desc: "Romacko & Karishma · Dreams in the clouds" },
+  { src: "assets/gallery/gallery-07.jpg", title: "Hearts Together", desc: "Warm smiles and endless love" }
 ];
 
 var curLightboxIdx = 0;
