@@ -859,6 +859,7 @@ body.pdf-capturing .hero-overlay,body.pdf-capturing #main{transition:none!import
 <div id="petals"></div>
 <div id="toast"></div>
 <audio id="bgmAudio" preload="none" loop crossorigin="anonymous"></audio>
+<div id="ytBgmWrap" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden"><div id="ytBgmPlayer"></div></div>
 
 <!-- ADMIN modal -->
 <div id="adminModal">
@@ -1675,26 +1676,59 @@ document.addEventListener("visibilitychange", function(){
    uploadToCloudflare(..., "image") and cld() are still here and still used —
    the ADMIN Cover button replaces the landing photograph with them. */
 
-/* ===== BGM (streamed from R2 — never base64, standard #10) ===== */
+/* ===== BGM (YouTube IFrame API for mm1Qm8JT0Gw + fallback audio) ===== */
+var YT_BGM_ID = "mm1Qm8JT0Gw";
+var ytPlayer = null, ytReady = false, ytWantPlay = false;
+(function(){
+  if (!YT_BGM_ID) return;
+  var tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady = function() {
+    ytPlayer = new YT.Player("ytBgmPlayer", {
+      height: "1", width: "1",
+      videoId: YT_BGM_ID,
+      playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, loop: 1, playlist: YT_BGM_ID, playsinline: 1, rel: 0 },
+      events: {
+        onReady: function(e) {
+          ytReady = true;
+          e.target.setVolume(85);
+          if (ytWantPlay) { e.target.unMute(); e.target.playVideo(); bgmPlaying = true; updateBgmBtn(); }
+        },
+        onStateChange: function(e) {
+          if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(0); e.target.playVideo(); }
+        }
+      }
+    });
+  };
+})();
+
 var bgmAudio = document.getElementById("bgmAudio");
 var bgmPlaying = false, bgmBound = false;
 window.startBGM = function() {
+  if (YT_BGM_ID) {
+    ytWantPlay = true;
+    if (ytReady && ytPlayer) { ytPlayer.unMute(); ytPlayer.playVideo(); }
+    bgmPlaying = true; updateBgmBtn();
+    return;
+  }
   if (!bgmAudio.getAttribute("src")) return;   /* nothing uploaded yet */
   bgmAudio.play().catch(function(){}); bgmPlaying = true; updateBgmBtn();
 };
-/* Called from inside the OPEN tap. Playing and immediately pausing the element
-   marks it as user-initiated, so the real play() after the film is allowed. */
-/* Only ever show the music button when there is music. Until the couple
-   uploads a track the control would do nothing, and a dead control on a
-   wedding invite reads as a broken page. */
 function showBgmBar() {
   if (!heroNamed) return;                       /* the film still has the sound */
-  if (!bgmAudio.getAttribute("src")) return;    /* nothing uploaded yet */
+  if (!YT_BGM_ID && !bgmAudio.getAttribute("src")) return;
   var bar = document.getElementById("bgmBar");
   if (bar) bar.style.display = "block";
 }
 function unlockBgm() {
   try {
+    if (YT_BGM_ID && ytReady && ytPlayer) {
+      ytPlayer.mute();
+      ytPlayer.playVideo();
+      setTimeout(function(){ if (!ytWantPlay) { ytPlayer.pauseVideo(); ytPlayer.unMute(); } }, 80);
+      return;
+    }
     if (!bgmAudio.getAttribute("src")) return;
     var p = bgmAudio.play();
     if (p && p.then) p.then(function(){ bgmAudio.pause(); bgmAudio.currentTime = 0; }).catch(function(){});
@@ -1702,6 +1736,19 @@ function unlockBgm() {
   } catch(e){}
 }
 function toggleBgm() {
+  if (YT_BGM_ID) {
+    if (bgmPlaying) {
+      ytWantPlay = false;
+      if (ytReady && ytPlayer) ytPlayer.pauseVideo();
+      bgmPlaying = false;
+    } else {
+      ytWantPlay = true;
+      if (ytReady && ytPlayer) { ytPlayer.unMute(); ytPlayer.playVideo(); }
+      bgmPlaying = true;
+    }
+    updateBgmBtn();
+    return;
+  }
   if (bgmPlaying) { bgmAudio.pause(); bgmPlaying = false; }
   else { bgmAudio.play().catch(function(){}); bgmPlaying = true; }
   updateBgmBtn();
